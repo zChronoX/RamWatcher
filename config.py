@@ -18,9 +18,7 @@ TARGET_SKUS = [
 
 # Query testuali per siti dell'usato dove lo SKU spesso manca
 GENERIC_QUERIES = [
-    "corsair vengeance rgb pro 32gb bianco",
-    "corsair vengeance rgb pro 32gb white",
-    "corsair vengeance rgb pro 32gb ddr4",
+    "corsair vengeance rgb pro",
 ]
 
 EXCLUDE_WORDS = [
