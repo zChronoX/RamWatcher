@@ -2,13 +2,12 @@ import json
 import os
 from config import STATE_FILE
 from notifier import notify_listing, send_message
-from providers import subito
-
-from providers import corsair, subito
+from providers import corsair, ldlc, subito
 
 PROVIDERS = [
     ("Subito.it", subito.fetch_listings),
     ("Corsair IT", corsair.fetch_listings),
+    ("LDLC IT", ldlc.fetch_listings),
 ]
 
 

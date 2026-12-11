@@ -1,7 +1,7 @@
 import re
 import time
 import requests
-from config import GENERIC_QUERIES, HTTP_HEADERS, TARGET_SKUS
+from config import GENERIC_QUERIES, HTTP_HEADERS, MAX_PRICE, MIN_PRICE, TARGET_SKUS
 from models import Listing
 
 SUBITO_API = "https://hades.subito.it/v1/search/items"
@@ -48,6 +48,8 @@ def fetch_listings() -> list[Listing]:
         params = {
             "q": query,
             "t": "s",
+            "ps": str(int(MIN_PRICE)),
+            "pe": str(int(MAX_PRICE)),
             "sort": "datedesc",
             "lim": "50",
         }
@@ -94,8 +96,8 @@ def fetch_listings() -> list[Listing]:
         time.sleep(1.2)
 
     if results:
-        print("[Subito] Esempio primi 3 annunci letti:")
-        for sample in results[:3]:
+        print("[Subito] Primi annunci nella fascia di prezzo:")
+        for sample in results[:5]:
             print(f"  - {sample.price:.2f} EUR | {sample.title}")
 
     return results

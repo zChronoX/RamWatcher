@@ -2,8 +2,18 @@ import json
 import time
 from bs4 import BeautifulSoup
 from curl_cffi import requests as cf_requests
-from config import TARGET_SKUS
 from models import Listing
+
+CORSAIR_URLS = {
+    "CMW32GX4M2E3200C16W": (
+        "https://www.corsair.com/it/it/p/memory/cmw32gx4m2e3200c16w/"
+        "vengeancea-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-a-white-cmw32gx4m2e3200c16w"
+    ),
+    "CMW32GX4M2C3200C16W": (
+        "https://www.corsair.com/it/it/p/memory/cmw32gx4m2c3200c16w/"
+        "vengeancea-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-a-white-cmw32gx4m2c3200c16w"
+    ),
+}
 
 
 def _extract_product_data(html: str) -> tuple[str | None, float | None, bool]:
@@ -46,8 +56,7 @@ def _extract_product_data(html: str) -> tuple[str | None, float | None, bool]:
 def fetch_listings() -> list[Listing]:
     results: list[Listing] = []
 
-    for sku in TARGET_SKUS:
-        url = f"https://www.corsair.com/it/it/p/memory/{sku.lower()}"
+    for sku, url in CORSAIR_URLS.items():
         try:
             resp = cf_requests.get(url, impersonate="chrome", timeout=20)
             if resp.status_code != 200:
