@@ -7,7 +7,7 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 EBAY_CLIENT_ID = os.getenv("EBAY_CLIENT_ID", "")
 EBAY_CLIENT_SECRET = os.getenv("EBAY_CLIENT_SECRET", "")
 
-MAX_PRICE = 230.0
+MAX_PRICE = 200.0
 MIN_PRICE = 70.0
 STATE_FILE = Path("seen.json")
 
@@ -57,10 +57,7 @@ EXCLUDE_WORDS = [
     "alimentatore",
 ]
 
-WHITE_WORDS = ["bianc", "white"]
-SIZE_32_WORDS = ["32gb", "32 gb", "32go", "32 go", "2x16"]
-
-WHITE_WORDS = ["bianc", "white"]
+WHITE_WORDS = ["bianc", "white", "weiß", "weiss"]
 SIZE_32_WORDS = ["32gb", "32 gb", "2x16", "2 x 16"]
 
 HTTP_HEADERS = {

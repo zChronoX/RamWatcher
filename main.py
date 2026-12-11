@@ -2,9 +2,8 @@ import json
 import os
 from config import STATE_FILE
 from notifier import notify_listing, send_message
-from providers import corsair, ldlc, subito
 
-from providers import corsair, drako, ebay, ldlc, subito
+from providers import caseking, corsair, drako, ebay, esseshop, galaxus, ldlc, ollo, subito
 
 PROVIDERS = [
     ("Subito.it", subito.fetch_listings),
@@ -12,6 +11,10 @@ PROVIDERS = [
     ("Corsair IT", corsair.fetch_listings),
     ("LDLC IT", ldlc.fetch_listings),
     ("Drako.it", drako.fetch_listings),
+    ("Caseking DE", caseking.fetch_listings),
+    ("Galaxus IT", galaxus.fetch_listings),
+    ("Ollo Store", ollo.fetch_listings),
+    ("Esseshop", esseshop.fetch_listings),
 ]
 
 
