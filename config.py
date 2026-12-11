@@ -4,6 +4,9 @@ from pathlib import Path
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 
+EBAY_CLIENT_ID = os.getenv("EBAY_CLIENT_ID", "")
+EBAY_CLIENT_SECRET = os.getenv("EBAY_CLIENT_SECRET", "")
+
 MAX_PRICE = 230.0
 MIN_PRICE = 70.0
 STATE_FILE = Path("seen.json")
