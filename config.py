@@ -25,14 +25,23 @@ EXCLUDE_WORDS = [
     "ddr5",
     "pro sl",
     "cmh",
+    "lpx",
+    "rgb rs",
+    "rgb rt",
+    "dominator",
     "light enhancement",
     "dummy",
     "finte",
     "vuote",
     "solo led",
     "2x8",
+    "4x8",
+    "4 banchi",
+    "4 moduli",
     "16gb",
     "16 gb",
+    "16go",
+    "16 go",
     "nero",
     "nere",
     "black",
@@ -44,6 +53,9 @@ EXCLUDE_WORDS = [
     "scheda video",
     "alimentatore",
 ]
+
+WHITE_WORDS = ["bianc", "white"]
+SIZE_32_WORDS = ["32gb", "32 gb", "32go", "32 go", "2x16"]
 
 WHITE_WORDS = ["bianc", "white"]
 SIZE_32_WORDS = ["32gb", "32 gb", "2x16", "2 x 16"]

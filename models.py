@@ -1,5 +1,12 @@
+import re
 from dataclasses import dataclass
 from config import EXCLUDE_WORDS, MAX_PRICE, MIN_PRICE, SIZE_32_WORDS, WHITE_WORDS
+
+
+def _normalize_text(text: str) -> str:
+    lowered = text.lower()
+    # Unifica formati tipo "4 x 8", "4x 8", "4×8" -> "4x8"
+    return re.sub(r"(\d)\s*[x\u00d7]\s*(\d)", r"\1x\2", lowered)
 
 
 @dataclass
@@ -17,7 +24,7 @@ class Listing:
         if not (MIN_PRICE <= self.price <= MAX_PRICE):
             return False
 
-        text = f"{self.title} {self.description}".lower()
+        text = _normalize_text(f"{self.title} {self.description}")
         if any(bad in text for bad in EXCLUDE_WORDS):
             return False
 
