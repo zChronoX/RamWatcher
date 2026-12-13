@@ -5,16 +5,15 @@ from notifier import notify_listing, send_message
 
 from providers import caseking, corsair, drako, ebay, esseshop, galaxus, ldlc, ollo, subito
 
+from providers import corsair, drako, ebay, ldlc, subito, vinted
+
 PROVIDERS = [
     ("Subito.it", subito.fetch_listings),
+    ("Vinted.it", vinted.fetch_listings),
     ("eBay.it", ebay.fetch_listings),
     ("Corsair IT", corsair.fetch_listings),
     ("LDLC IT", ldlc.fetch_listings),
     ("Drako.it", drako.fetch_listings),
-    ("Caseking DE", caseking.fetch_listings),
-    ("Galaxus IT", galaxus.fetch_listings),
-    ("Ollo Store", ollo.fetch_listings),
-    ("Esseshop", esseshop.fetch_listings),
 ]
 
 

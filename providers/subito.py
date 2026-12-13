@@ -1,7 +1,7 @@
 import re
 import time
-import requests
-from config import GENERIC_QUERIES, HTTP_HEADERS, MAX_PRICE, MIN_PRICE, TARGET_SKUS
+from curl_cffi import requests as cf_requests
+from config import GENERIC_QUERIES, MAX_PRICE, MIN_PRICE, TARGET_SKUS
 from models import Listing
 
 SUBITO_API = "https://hades.subito.it/v1/search/items"
@@ -39,7 +39,6 @@ def _extract_price(ad: dict) -> float | None:
 def fetch_listings() -> list[Listing]:
     results: list[Listing] = []
     seen_local: set[str] = set()
-    headers = {**HTTP_HEADERS, "Accept": "application/json"}
     queries = [(sku, True) for sku in TARGET_SKUS] + [
         (q, False) for q in GENERIC_QUERIES
     ]
@@ -54,7 +53,13 @@ def fetch_listings() -> list[Listing]:
             "lim": "50",
         }
         try:
-            resp = requests.get(SUBITO_API, params=params, headers=headers, timeout=15)
+            resp = cf_requests.get(
+                SUBITO_API,
+                params=params,
+                headers={"Accept": "application/json"},
+                impersonate="chrome",
+                timeout=15,
+            )
             resp.raise_for_status()
             data = resp.json()
         except Exception as exc:
@@ -94,10 +99,5 @@ def fetch_listings() -> list[Listing]:
 
         print(f"[Subito] Query '{query}': {len(ads)} grezzi -> {parsed_here} letti")
         time.sleep(1.2)
-
-    if results:
-        print("[Subito] Primi annunci nella fascia di prezzo:")
-        for sample in results[:5]:
-            print(f"  - {sample.price:.2f} EUR | {sample.title}")
 
     return results
