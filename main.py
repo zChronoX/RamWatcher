@@ -2,9 +2,6 @@ import json
 import os
 from config import STATE_FILE
 from notifier import notify_listing, send_message
-
-from providers import caseking, corsair, drako, ebay, esseshop, galaxus, ldlc, ollo, subito
-
 from providers import corsair, drako, ebay, ldlc, subito, vinted
 
 PROVIDERS = [
